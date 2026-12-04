@@ -1,5 +1,5 @@
 // One Pan, One Perfect Omelette — make.fun entry (program/v1).
-// Drafts 3 complete omelette recipes, scores each against the judge's
+// Drafts 4 complete omelette recipes, scores each against the judge's
 // 5 criteria (verbatim from RULES.txt), and writes the winner to
 // $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
 // Node standard library only. No network. Deterministic output.
@@ -29,6 +29,25 @@ Tips: streaky eggs stay fluffy, never beat them smooth; pull the pan off the hea
     scores: [5, 5, 5, 4, 5],
     notes:
       "Most complete: exact amounts for eggs, fat, filling and extras; 4 timed steps with heat named. Brown-butter-nutty + Gruyere reads most delicious. Three tips are all specific technique/timing against rubberiness.",
+  },
+  {
+    // Hark's review pick (A), kept verbatim as the lead, then built out
+    // into a complete recipe in its own voice: Hark's two-sentence quip
+    // alone is not a complete recipe, so as written it would lose
+    // criterion 1 to any complete recipe. The low-heat, don't-touch-it
+    // method is real and gives the clearest single beginner rule.
+    name: "D — Hark's Low-and-Slow (butter, low heat, don't touch it)",
+    text: `Butter, low heat, three eggs, and don't touch it. The omelette was never the problem.
+3 large eggs, 1 tbsp butter, 2 tbsp grated Gruyere, 1 tbsp chopped chives, 1 tbsp cream, 1/4 tsp salt, pinch of white pepper.
+1. Beat eggs, cream and salt with a fork, 15 seconds, until marbled, not smooth.
+2. Melt butter in a 20cm non-stick pan over low heat, 1 minute, until it foams gently.
+3. Pour in the eggs and don't touch them, leave 90 seconds while the bottom sets and the top stays glossy.
+4. Scatter Gruyere and chives on top, tilt and roll onto a warm plate; it finishes in its own heat, 30 seconds.
+Variations: swap Gruyere for 2 tbsp kimchi and 1 tbsp spring onion; or fold in 2 tbsp smoked salmon and 1 tbsp dill off the heat, so the fish never cooks rubbery.
+Tips: low heat and no stirring keep the curd tender, never rubbery; pull the pan off while the top is still glossy; warm the plate, a cold plate turns eggs rubbery.`,
+    scores: [5, 5, 5, 5, 5],
+    notes:
+      "Complete and clearest: Hark's line verbatim up front gives a beginner one unmistakable rule, then exact amounts, 4 timed steps with low heat named. Variations are the most inventive of the four (kimchi/spring onion; smoked salmon/dill off the heat) and both workable at home. All three tips are specific anti-rubbery technique/timing.",
   },
   {
     name: "B — The Classic French Omelette (cream cheese & herbs)",
@@ -70,7 +89,7 @@ function structuralChecks(text: string): string[] {
   if (amounts < 5) problems.push(`only ${amounts} exact amounts`);
   const times = (text.match(/\d+\s*(seconds?|minutes?)/gi) || []).length;
   if (times < 3) problems.push(`only ${times} timed steps`);
-  if (!/medium heat/i.test(text)) problems.push("no heat level named");
+  if (!/(low|medium|medium-low|medium-high) heat/i.test(text)) problems.push("no heat level named");
   if (!/Variations:/i.test(text)) problems.push("no variations section");
   if (!/Tips:/i.test(text)) problems.push("no tips section");
   if (/\s+$/.test(text) || text.trim() !== text)
